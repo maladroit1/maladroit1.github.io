@@ -1,0 +1,48 @@
+Maladroit | Reuse terms | 16 December 2026
+
+These permissions cover only rights held by Maladroit in the following
+specific works, including the original code and text of this index.
+
+1. Nine speeds and four periodic families, version 1.0.0, including the
+   technical note and the original programs in the release.
+   https://github.com/maladroit1/nine-speeds/releases/tag/v1.0.0
+2. Balance Lab, original application code and writing in index.html.
+   https://github.com/maladroit1/melby-sites/blob/584c0706f492bd2368919a85451468d2deb1c8cf/balance-lab/index.html
+3. Three.js Playground, original application code and writing in index.html.
+   https://github.com/maladroit1/melby-sites/tree/54b8a9821f3fe3d0dda49756a4da8766873d18d4/threejs-playground
+
+Other projects and later revisions are outside this notice. External
+references, third-party works, libraries and their modifications are
+excluded. In particular, the playground's vendor folder is excluded.
+Three.js license: https://github.com/mrdoob/three.js/blob/r185/LICENSE
+No right is claimed in material that is in the public domain or otherwise
+outside copyright protection. Nothing here restricts use of facts or ideas.
+
+Original text, including the technical note, is licensed under the
+Creative Commons Attribution 4.0 International license (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode
+Credit Maladroit, identify the work, include links to the source and
+license, and indicate any changes. Keep applicable notices.
+
+Original software code, including code printed in the technical note,
+is offered under the following MIT License.
+
+Copyright (c) 2026 Maladroit
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
