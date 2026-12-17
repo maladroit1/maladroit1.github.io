@@ -1,4 +1,4 @@
-Maladroit | Reuse terms | 16 December 2026
+Maladroit | Reuse terms | 17 December 2026
 
 These permissions cover only rights held by Maladroit in the following
 specific works, including the original code and text of this index.
@@ -10,6 +10,9 @@ specific works, including the original code and text of this index.
    https://github.com/maladroit1/melby-sites/blob/584c0706f492bd2368919a85451468d2deb1c8cf/balance-lab/index.html
 3. Three.js Playground, original application code and writing in index.html.
    https://github.com/maladroit1/melby-sites/tree/54b8a9821f3fe3d0dda49756a4da8766873d18d4/threejs-playground
+4. Free Time, version 1.0, original code and writing in free-time/index.html
+   and free-time/verify.py, published 17 December 2026.
+   https://maladroit1.github.io/free-time/
 
 Other projects and later revisions are outside this notice. External
 references, third-party works, libraries and their modifications are

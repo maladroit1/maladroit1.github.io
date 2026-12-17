@@ -33,12 +33,14 @@ summary::after{content:"+";font:23px var(--mono);color:var(--blue)}details[open]
 footer{padding:30px 0 18px;border-top:1px solid var(--ink);font-size:14px}.terms{display:grid;gap:14px 30px}.terms h2{font-size:33px}.terms p{max-width:63ch}.end{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);gap:4px 18px;font-size:13px;color:var(--quiet)}.end p{max-width:69ch}
 @media(min-width:725px){.intro{padding:54px 0 43px}.feature{display:grid;grid-template-columns:1fr 1.07fr;gap:clamp(25px,4.1vw,58px);align-items:start}.feature .meta{margin-top:2px}.feature .art{height:auto;aspect-ratio:1.06}.pair{grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,52px);margin-top:44px;padding-top:44px}.terms{grid-template-columns:1fr 2.7fr}.terms p{grid-column:2}.terms h2{grid-row:1/3}}
 @media(max-width:430px){nav{gap:13px;font-size:13px}.monogram{font-size:21px}.monogram svg{width:26px}header{min-height:62px}.intro{padding:29px 0 24px}.intro p{font-size:15px}.meta{font-size:11px}.actions{gap:3px 14px;font-size:14px}.actions .primary{padding:0 14px}.art>span{left:12px;top:10px;font-size:11px}}
+.experiments{border-top:1px solid var(--ink);padding:34px 0;margin-bottom:4px}.experiments .art{background:#f4dc8f;aspect-ratio:1.45;color:#2f3028}.experiments .art svg{max-width:530px;margin:auto}
+@media(max-width:380px){header nav{gap:10px}header .monogram{font-size:18px;gap:4px}header .monogram svg{width:22px}header nav a{font-size:12px}}
 </style>
 </head>
 <body id="top">
 <header>
 <a class="monogram" href="#top" aria-label="Maladroit home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3.5" d="M2 27 8 5 16 22 24 5 30 27"/><circle cx="16" cy="6" r="3" fill="#ca452c"/></svg>Maladroit</a>
-<nav aria-label="Site"><a href="#reuse">Reuse</a><a href="https://github.com/maladroit1/maladroit1.github.io">GitHub ↗</a></nav>
+<nav aria-label="Site"><a href="free-time/">Free Time</a><a href="#reuse">Reuse</a><a href="https://github.com/maladroit1/maladroit1.github.io">GitHub ↗</a></nav>
 </header>
 <main>
 <div class="intro"><h1>Public projects</h1><p>Research notes and experiments you can run, check and build on.</p></div>
@@ -55,7 +57,7 @@ footer{padding:30px 0 18px;border-top:1px solid var(--ink);font-size:14px}.terms
 <g transform="translate(230 206) rotate(-10)">
 <use href="#loop"/><use href="#loop" transform="rotate(40)"/><use href="#loop" transform="rotate(80)"/><use href="#loop" transform="rotate(120)"/><use href="#loop" transform="rotate(160)"/><use href="#loop" transform="rotate(200)"/><use href="#loop" transform="rotate(240)"/><use href="#loop" transform="rotate(280)"/><use href="#loop" transform="rotate(320)"/>
 <circle r="28" fill="#ffb77f"/><circle r="18" fill="#1d3790"/>
-</g></svg><span>01 / 03</span></figure>
+</g></svg><span>01 / 04</span></figure>
 <div>
 <div class="meta"><span>Mathematics</span><span>15 Dec 2026 · v1.0.0</span></div>
 <h2>Nine speeds and four periodic families</h2>
@@ -81,7 +83,7 @@ c++ -std=c++17 -O3 width.cpp -o width
 <use href="#pan" x="104" y="164"/><use href="#pan" x="346" y="164"/>
 <g stroke="#812e18" stroke-width="2"><rect x="81" y="116" width="46" height="46" fill="#fffae7"/><g fill="#f9e482"><circle cx="330" cy="147" r="15"/><circle cx="362" cy="147" r="15"/><circle cx="346" cy="120" r="15"/></g></g>
 <text x="104" y="148" font-family="Georgia,serif" text-anchor="middle" font-size="36" font-style="italic">x</text></g></svg>
-<span>02 / 03</span></figure>
+<span>02 / 04</span></figure>
 <div class="meta"><span>Algebra</span><span>Browser</span></div>
 <h2>Balance Lab</h2>
 <p class="summary">Solve an equation by taking the same amount off both sides of a scale. Keep it balanced until the mystery crate stands alone.</p>
@@ -97,7 +99,7 @@ c++ -std=c++17 -O3 width.cpp -o width
 <g transform="translate(75 124) rotate(-9 50 28)"><path d="M0 0 50 25 100 0V60L50 85 0 60Z" fill="#9dc4ae"/><path d="M50 25V85L100 60V0Z" fill="#19685c"/><path d="M0 0 50-25 100 0 50 25Z" fill="#f7f5d7"/><use href="#square"/></g>
 <g transform="translate(224 86) rotate(30)"><circle r="62" fill="#f7df84"/><ellipse rx="48" ry="62"/><ellipse rx="25" ry="62"/><path d="M0-62V62M-62 0H62"/><ellipse rx="62" ry="23"/><ellipse rx="62" ry="45"/></g>
 <g transform="translate(290 130) rotate(13 45 18)"><path d="M0 15 53-61 104 25 50 61Z" fill="#f8f6df"/><path d="M53-61 104 25 50 61Z" fill="#19685c"/><path d="M53-61 10 24M53-61 20 33M53-61 30 42M53-61 40 51"/></g></g></svg>
-<span>03 / 03</span></figure>
+<span>03 / 04</span></figure>
 <div class="meta"><span>Creative coding</span><span>WebGL</span></div>
 <h2>Three.js Playground</h2>
 <p class="summary">Drop shapes into a 3D scene. Adjust gravity, spin and bounce, then switch to wireframe to see how the shapes are built.</p>
@@ -106,9 +108,31 @@ c++ -std=c++17 -O3 width.cpp -o width
 <details><summary>Build on the playground</summary><p>Keep <code>index.html</code> and its <code>vendor</code> folder together. Serve the folder over local HTTP to load the modules. Use a browser with WebGL. Keep the <a href="https://github.com/mrdoob/three.js/blob/r185/LICENSE">Three.js license</a> with the library.</p></details>
 </article>
 </div>
+<article class="feature experiments" id="free-time">
+<figure class="art" aria-hidden="true">
+<svg viewBox="0 0 450 310">
+<defs>
+<g id="block"><path fill="#405fc1" d="M-30 0 0 15V49L-30 34Z"/><path fill="#1d347f" d="M0 15 30 0V34L0 49Z"/><path fill="#eef1f9" d="M-30 0 0-15 30 0 0 15Z"/></g>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".95" fill="#b4933f"/></pattern></defs>
+<rect width="450" height="310" fill="url(#dots)"/>
+<g fill="none" stroke="#f4dc8f" stroke-width="1.25" stroke-linejoin="round" transform="translate(228 146) scale(1.25)">
+<use href="#block" x="-90" y="19"/><use href="#block" x="-30" y="19"/><use href="#block" x="-60" y="-30"/><use href="#block" x="0" y="-30"/><use href="#block" x="-60" y="34"/><use href="#block" x="0" y="34"/><use href="#block" x="-30" y="-15"/><use href="#block" x="30" y="-15"/><use href="#block" x="-60" y="0"/><use href="#block" x="-30" y="-49"/><use href="#block" x="-30" y="15"/><use href="#block" x="30" y="15"/><use href="#block" x="0" y="-34"/><use href="#block" x="0" y="30"/>
+</g>
+<path d="M51 247 400 49" stroke="#b53412" stroke-width="2.5" stroke-dasharray="6 5"/>
+<circle cx="228" cy="146" r="9" fill="#f4dc8f" stroke="#ae3216" stroke-width="3"/>
+</svg><span>04 / 04</span></figure>
+<div>
+<div class="meta"><span>Interactive puzzles</span><span>17 Dec 2026 · v1.0</span></div>
+<h2>Free Time</h2>
+<p class="summary">Two sculptures give identical scans from three directions. Only one traps air. Try a diagonal, distinguish two arrangements on a circle or change one square so Langton’s ant settles into a repeating path sooner.</p>
+<p class="credit">AI systems developed and checked these examples under human direction. Each puzzle includes the data and an explanation. One Python file checks all three.</p>
+<div class="actions"><a class="primary" href="free-time/">Try the puzzles <span aria-hidden="true">→</span></a><a href="free-time/verify.py" download>Get the checker ↓</a></div>
+<details><summary>Build on Free Time</summary><p>Save the <a href="free-time/index.html" download="free-time.html">standalone page</a> to run the experiments offline. The <a href="https://github.com/maladroit1/maladroit1.github.io/tree/main/free-time">source and checker</a> include the starting positions. <a href="free-time/#checks">Checks and credits</a>.</p></details>
+</div>
+</article>
 </main>
 <footer id="reuse">
-<div class="terms"><h2>Reuse</h2><p>Maladroit offers its original code under the <a href="LICENSE.txt">MIT license</a> and original text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This covers this site and the three project versions linked here, to the extent Maladroit holds the rights. Third-party work keeps its own terms.</p>
+<div class="terms"><h2>Reuse</h2><p>Maladroit offers its original code under the <a href="LICENSE.txt">MIT license</a> and original text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This covers this site and the four project versions linked here, to the extent Maladroit holds the rights. Third-party work keeps its own terms.</p>
 <p>Keep the MIT notice with the code. For text, credit Maladroit, link to the project and license, and describe any changes. <a href="LICENSE.txt">Scope and exact versions</a>.</p></div>
 <div class="end"><p>Codex built this index under human direction. No site analytics. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages logs IP addresses for security.</a></p><a href="#top">Back to top ↑</a></div>
 </footer>

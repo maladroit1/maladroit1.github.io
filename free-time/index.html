@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0WVOSDb5ek1gpzHozcTYT0tTWUhaUs6NNG7E/09ykEQ='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Free Time · Maladroit</title>
+<meta name="description" content="Three experiments with 14 cubes, ten people on a circle and Langton’s ant. Try them in your browser and check the answers with Python.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='9' fill='%231d3893'/%3E%3Cpath d='M8 37L15 13L25 32L35 13L42 37' fill='none' stroke='%23fff7e9' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+:root{--base:#f9f7f0;--ink:#182223;--quiet:#505c58;--line:#c6c8be;--blue:#213e9a;--rust:#a43117;--mono:ui-monospace,Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);margin:0 auto;padding:0 clamp(16px,5vw,64px);max-width:1176px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:normal 1em/1.02 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+a{color:var(--blue);text-underline-offset:4px}
+a:hover{color:var(--rust)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+header,nav,.intro,.footer,.headlinks,.controls,.md-totals{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{min-height:65px;border-bottom:1px solid}
+header a,nav a,.footer a,.headlinks a{display:inline-flex;align-items:center;min-height:44px}
+.monogram{gap:8px;color:var(--ink);font:italic 23px var(--serif);letter-spacing:-1px;text-decoration:none}
+.monogram svg{width:29px;height:29px;color:var(--blue)}
+header>a:last-child,.footer{font-size:14px}
+.intro{padding:22px 0;gap:20px}
+h1{font-size:clamp(46px,7vw,81px);letter-spacing:-.065em}
+nav{flex-wrap:nowrap;gap:4px;padding:4px;background:#e8e8de;border-radius:7px}
+nav a{justify-content:center;color:var(--ink);text-decoration:none;border-radius:5px;gap:10px;flex:1;padding:0 clamp(11px,1.6vw,22px);font-weight:550}
+nav a span,.kicker,.md-totals span{font:12px/1.4 var(--mono);letter-spacing:.05em}
+nav a[aria-current]{background:var(--blue);color:#fff}
+.kicker{text-transform:uppercase;color:var(--quiet);margin-bottom:10px}
+h2{font-size:clamp(31px,4vw,49px);margin-bottom:15px}
+.copy p{max-width:48ch}
+section{scroll-margin-top:185px;--paper:#dbe4f9;--a:#1f388f;--b:#be4016;--border:#8798b8;display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:18px}
+[hidden]{display:none!important}
+#circle{--a:#06584e;--border:#7db0a6;--paper:#c9e4da}
+#ant{--a:#80290f;--paper:#f8d0ad}
+.stage{background:var(--paper);padding:16px 9px 14px;container-type:inline-size}
+.md-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:center}
+.stage svg{display:block;width:100%;max-width:290px;margin:auto;overflow:visible}
+.md-pair h3{font:550 clamp(14px,3.1cqw,16px)/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;margin-top:8px}
+.md-scan{display:grid;justify-content:center;gap:3px;margin:12px auto 0;line-height:1.35;font-size:14px;font-variant-numeric:tabular-nums}
+.md-scan span{display:grid;place-items:center;border-radius:3px;aspect-ratio:1.1}
+.controls{justify-content:center;gap:6px;margin:18px auto 0}
+button,select{appearance:auto;background:var(--base);color:var(--ink);border:1px solid transparent;border-radius:5px;min-height:44px;font:inherit;font-weight:550;cursor:pointer}
+button:hover,select:hover{border-color:var(--a)}
+#md-angles button{padding:0 8px;font-size:14px}
+button[aria-pressed=true]{background:var(--a);color:white}
+#md-angles button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.md-out{margin-top:14px;line-height:1.45;font-size:15px}
+#md-report{margin-top:7px;font-size:14px;font-variant-numeric:tabular-nums}
+.controls label{font-size:14px}
+select{margin-left:5px;min-width:53px;font-size:16px;padding:0 6px}
+.md-seeds{display:grid;justify-items:center;gap:20px}
+.md-seed{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:5px;width:min(100%,290px)}
+.md-seed button{padding:0;font-size:20px;aspect-ratio:1;color:var(--a)}
+.md-seed button[aria-pressed=true]{color:white;outline:2px solid var(--a);outline-offset:1px}
+.md-totals{width:100%;justify-content:space-around;font-size:13px}
+.md-value{font:normal clamp(28px,6.5cqw,42px)/1.15 var(--serif);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);font-size:15px}
+summary{cursor:pointer;min-height:51px;display:flex;justify-content:space-between;align-items:center;list-style:none;gap:12px;font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:22px var(--mono);color:var(--blue)}
+details[open] summary::after{content:"−"}
+details p{max-width:82ch;margin:0 0 14px}
+code{font:14px var(--mono);overflow-wrap:anywhere}
+pre{overflow-wrap:normal;white-space:pre-wrap;font:13px/1.55 var(--mono);margin:6px 0 14px}
+.headlinks{justify-content:flex-start;gap:4px 20px;font-size:15px;margin:14px 0}
+.headlinks a:first-child{background:var(--blue);color:white;text-decoration:none;padding:0 16px;border-radius:5px}
+.headlinks a:first-child:hover{background:#162868}
+.support{margin-top:28px;border-top:1px solid var(--ink);padding-top:20px}
+.support h3{font-size:30px}
+.footer{margin-top:10px;border-top:1px solid;padding:12px 0 20px;color:var(--quiet)}
+@media(min-width:510px){.stage{padding:24px}.controls{gap:12px}#md-angles button{padding:0 15px;font-size:16px}.md-out{text-align:center}.md-pair{gap:20px}.md-seeds{gap:24px}}
+@media(min-width:780px){.intro{padding:36px 0}section{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:20px 40px}.stage{grid-column:2;grid-row:1 / 3}.copy{padding-top:12px}.support{margin-top:40px}.solution{grid-column:1;grid-row:2}}
+@media(max-width:510px){nav{width:100%}nav a{gap:5px;font-size:14px;padding:0 6px}nav a span{font-size:11px}header>a:last-child{font-size:13px}.monogram{font-size:21px}.intro{gap:14px}.copy p{font-size:15px}h2{margin-bottom:10px}.kicker{display:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="monogram" href="https://maladroit1.github.io/" aria-label="Maladroit home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3.5" d="M2 27 8 5 16 22 24 5 30 27"/><circle cx="16" cy="6" r="3" fill="#ca452c"/></svg>Maladroit</a>
+<a href="https://maladroit1.github.io/">All projects ↑</a>
+</header>
+<main id="md-experiments">
+<div class="intro"><h1>Free Time</h1>
+<nav aria-label="Choose an experiment">
+<a href="#cubes" aria-current="page"><span>01</span>Cubes</a>
+<a href="#circle"><span>02</span>Circle</a>
+<a href="#ant"><span>03</span>Ant</a>
+</nav></div>
+<noscript>Enable JavaScript to try the controls. The Python checker below works offline without a browser.</noscript>
+<section id="cubes" aria-labelledby="cube-title">
+<div class="copy"><div class="kicker">01 / 03 · Reconstruction</div>
+<h2 id="cube-title">Can three scans miss an air pocket?</h2>
+<p>Each sculpture contains 14 cubes. A scan counts cube centers on each line through the grid. Compare the views from above, in front and to the side. Which sculpture traps air?</p>
+<p style="margin-top:12px">Air travels between empty cells that share a face. Touching at an edge or a corner doesn’t count.</p>
+</div>
+<div class="stage">
+<div class="md-pair">
+<div><div id="md-l"></div><h3>Sculpture A</h3><div id="md-la" class="md-scan"></div></div>
+<div><div id="md-r"></div><h3>Sculpture B</h3><div id="md-ra" class="md-scan"></div></div>
+</div>
+<div class="controls" role="group" id="md-angles" aria-label="Scan direction">
+<button type="button">Top</button><button type="button">Front</button><button type="button">Side</button><button type="button">Diagonal</button>
+</div>
+<div aria-live="polite" class="md-out" id="md-compare"></div>
+</div>
+<div class="solution">
+<details><summary>Why exactly two sculptures fit</summary>
+<p>Use a fixed 4 × 3 × 3 box, with at most one cube per cell. The side and front counts fix the top layer. Only the middle row has any cubes, and the column counts tell us where the two go.</p>
+<p>In the bottom layer the last row is empty. Each remaining row has two cubes. Both need a cube in the second column. Split the two remaining cubes between the first and third columns. There are just two ways.</p>
+<p>Subtract the top and bottom layers from the overhead counts. Every middle cell is now fixed. Both choices work. In A, cubes surround one empty cell on all six faces. In B, every empty cell connects to the outside.</p>
+</details>
+<details><summary>Build the pair</summary>
+<p>Read each layer from top to bottom. A # means one cube. A dot means an empty cell.</p>
+<pre>A       Low   Middle   High
+        ##..   .###    ....
+        .##.   ##.#    .##.
+        ....   .##.    ....
+
+B       Low   Middle   High
+        .##.   ##.#    ....
+        ##..   .###    .##.
+        ....   .##.    ....</pre>
+<p>The diagonal visits column 2 in row 1 of the low layer, column 3 in row 2 of the middle layer and column 4 in row 3 of the high layer.</p>
+</details>
+</div>
+</section>
+<section id="circle" aria-labelledby="circle-title" hidden>
+<div class="copy"><div class="kicker">02 / 03 · Distances</div>
+<h2 id="circle-title">Which pair gives the arrangement away?</h2>
+<p>Ten people stand on a circle with 36 equally spaced marks. Each lists the shorter distance to everyone else in steps, leaving out names and directions. Every person gives the same list in both arrangements.</p>
+<p style="margin-top:12px">Choose two people. Would their distance tell you which arrangement they’re in?</p></div>
+<div class="stage">
+<div class="md-pair">
+<div><div id="md-x"></div><h3 id="md-xt"></h3></div>
+<div><div id="md-y"></div><h3 id="md-yt"></h3></div>
+</div>
+<div class="controls"><label>First<select id="md-p" aria-label="First person"></select></label><label>Second<select id="md-q" aria-label="Second person"></select></label></div>
+<div aria-live="polite" class="md-out"><div id="md-resolution"></div><div id="md-report"></div></div>
+</div>
+<div class="solution">
+<details><summary>When is one question enough?</summary>
+<p>A and E are twelve steps apart either way. A and B are one step apart in the first arrangement and fourteen in the second. Even asking if their distance is odd settles it.</p>
+<p>Of the 45 pairs, 34 give different distances. For 24, odd or even suffices. Choose someone with an 18 on their list and someone without one. These are exactly the pairs that change parity.</p>
+</details>
+<details><summary>Why exactly two arrangements fit</summary>
+<p>Count rotations and reflections as equivalent. Put A at zero. Turn the circle over if needed to put A’s nearest neighbor at 1. The two entries of 12 force people at marks 12 and 24.</p>
+<p>For each of the six remaining distances on A’s list, choose clockwise or counterclockwise. Only two of the 64 choices match all ten lists. Each list is distinct, so we can identify everyone in either solution.</p>
+<p>Here are the marks as drawn, clockwise from the top. The second drawing uses a different orientation.</p>
+<pre>    A  B  C  D  E
+1   0  1  3  4 12
+2  22  0  1 21 10
+
+    F  G  H  I  J
+1  15 19 22 24 27
+2  25 18  3 34 13</pre>
+</details>
+</div>
+</section>
+<section id="ant" aria-labelledby="ant-title" hidden>
+<div class="copy"><div class="kicker">03 / 03 · Langton’s ant</div>
+<h2 id="ant-title">Can you get the ant below 400 steps?</h2>
+<p>On an endless grid, the ant starts in the center of this patch facing up. It turns a quarter turn right on a hollow dot and left on a solid dot. It flips that cell, then moves one step forward. All cells outside the patch start hollow.</p>
+<p style="margin-top:12px">Change one starting square. How long before the ant settles into a repeating path? Each choice starts a fresh run from the original patch with just that change.</p></div>
+<div class="stage">
+<div class="md-seeds">
+<div id="md-seed" class="md-seed" role="group" aria-label="Choose one starting square to flip"></div>
+<div class="md-totals" aria-live="polite"><div>Original start<div id="md-original" class="md-value"></div></div>
+<div><span id="md-cell"></span><div id="md-delay" class="md-value"></div></div></div>
+</div>
+<div id="md-effect" class="md-out" aria-live="polite"></div>
+</div>
+<div class="solution">
+<details><summary>Which square wins?</summary>
+<p>Clear the last square in the second row. The wait drops from 233,232 steps to 389. Eight of the 25 choices bring the wait below 1,000. Only this one beats 400.</p>
+</details>
+<details><summary>How can we know it keeps going?</summary>
+<p>The browser looks for a 104-step pattern that persists for over 20,000 steps. The Python checker proves it continues for these 27 starts, including the original patch, its 25 changes and the empty grid.</p>
+<p>After one period the ant faces the same way, two squares over and two squares up or down. Shift the new board back to align the ant with its earlier position. Compare colors on the path of the period and every forward copy of that path.</p>
+<p>Only finitely many cells differ on the two boards. The checker tests whether any difference lies on a future copy. None does. The ant therefore makes the same turns and flips the same cells in both aligned runs. After shifting again, the cells still needed are a subset of those already compared. The argument repeats forever.</p>
+<p>The color one step before the reported start differs from the color 104 steps later. The repeating sequence therefore starts exactly where reported. This says nothing about other starting grids.</p>
+</details>
+</div>
+</section>
+<div class="support" id="checks">
+<h3>Check the results</h3>
+<div class="headlinks"><a href="https://maladroit1.github.io/free-time/verify.py" download>Download checker ↓</a><a href="https://github.com/maladroit1/maladroit1.github.io/tree/main/free-time">View source ↗</a><a href="https://maladroit1.github.io/free-time/index.html" download="free-time.html">Save page ↓</a></div>
+<details><summary>Run all three checks</summary>
+<p>Save the checker as <code>verify.py</code>. In its folder, run <code>python3 verify.py</code> with Python 3.10 or later. It needs no extra packages or network access. The file includes every starting position.</p>
+<p>It tries all 4,096 possible patterns for a layer of cubes, checks the 64 circle candidates and tests every allowed starting change for the ant. It stops on a failed check. A successful run prints three results.</p>
+</details>
+<details><summary>Sources and credits</summary>
+<p>Maladroit directed the work and selected the experiments. AI systems did the research, calculations and coding. OpenAI Codex developed the cube and circle examples and built this page. Google Gemini suggested the rhythm questions that led to the circle. Anthropic Claude replicated the five by five ant census. Codex tested the individual changes and wrote the checker.</p>
+<p>The wait of 233,232 steps matches the five by five maximum in <a href="https://github.com/evanmack45/langtons-ant-highway">evanmack45’s Langton’s ant project</a>. No third-party code is included.</p>
+<p>A local GPT-OSS model assisted with the wording. Claude and Gemini independently reviewed the examples and code. No claim of priority or academic peer review.</p>
+</details>
+</div>
+</main>
+<footer class="footer"><span>Maladroit · Free Time v1.0 · 17 December 2026</span><a href="https://maladroit1.github.io/LICENSE.txt">Code MIT · Text CC BY 4.0</a></footer>
+<script>(()=>{
+  const root=document.getElementById("md-experiments"), el=id=>root.querySelector("#md-"+id);
+  const drawings=[
+    [["##..",".##.","...."],[".###","##.#",".##."],["....",".##.","...."]],
+    [[".##.","##..","...."],["##.#",".###",".##."],["....",".##.","...."]]
+  ];
+  const bodies=drawings.map(s=>s.flatMap((layer,k)=>layer.flatMap((row,j)=>Array.from(row,(cell,i)=>cell==="#"?[i-2,j-1,k-1]:null).filter(Boolean))));
+  const pairs=[[0,1],[0,2],[1,2]];
+  const counts=(s,m)=>{
+    const [a,b]=pairs[m],w=a===0?4:3;
+    return Array.from({length:w*3},(_,i)=>s.filter(v=>v[a]===i%w-w+2&&v[b]===(m===0?1:-1)*(Math.floor(i/w)-1)).length);
+  };
+  const svg=(box,label,content)=>'<svg role="img" aria-label="'+label+'" viewBox="'+box+'">'+content+'</svg>';
+  const line=(u,v,style)=>'<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" '+style+'/>';
+  const mixes=CSS.supports("color","color-mix(in srgb, red 50%, blue)");
+  const project=([x,y,z])=>[17*(x+y-1),8*(x-y+1)-19*z];
+  const ray=([x,y,z])=>x===y&&y===z;
+  function blocks(s,cut){
+    const order=v=>v[0]-v[1]+v[2];
+    const sorted=s.slice().sort((u,v)=>order(u)-order(v));
+    const face=(v,axis,strength,hue)=>{
+      const pts=[[0,0],[1,0],[1,1],[0,1]].map(([u,w])=>{
+        const d=[u,w];d.splice(axis,0,axis===1?0:1);
+        return project(v.map((c,i)=>c+d[i])).join(",");
+      }).join(" ");
+      const fill=mixes?"color-mix(in srgb, "+hue+" "+strength+"%, var(--paper))":hue;
+      return '<polygon points="'+pts+'" stroke="var(--paper)" stroke-width=".85" stroke-linejoin="round" fill="'+fill+'"/>';
+    };
+    const cube=(v,hue)=>face(v,1,83,hue)+face(v,0,100,hue)+face(v,2,52,hue);
+    let art=sorted.map(v=>cube(v,"var(--a)")).join("");
+    if(cut){
+      const hits=sorted.filter(ray);
+      art='<g opacity=".17">'+art+'</g>'+hits.map(v=>cube(v,"var(--b)")).join("");
+      art+=line(project([-1.65,-1.65,-1.65]),project([2.2,2.2,2.2]),'stroke="var(--ink)" stroke-dasharray="3 3" stroke-width="1.6"');
+      for(const n of [-.5,.5,1.5]){
+        const [x,y]=project([n,n,n]);
+        art+='<circle cx="'+x+'" cy="'+y+'" r="3.1" stroke="var(--ink)" stroke-width="1.2" fill="'+(hits.some(v=>v[0]===n-.5)?"var(--ink)":"var(--paper)")+'"/>';
+      }
+    }
+    return svg("-86 -60 155 110",cut?"Occupied centers on the diagonal":"14 connected cubes",art);
+  }
+  const state={m:0,p:0,q:4,f:-1};
+  const buttons=[...el("angles").querySelectorAll("button")];
+  function scan(){
+    const m=state.m,cut=m===3;
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===m)));
+    bodies.forEach((s,i)=>{
+      const id=i?"r":"l", result=el(id+"a");
+      el(id).innerHTML=blocks(s,cut);
+      if(cut){
+        result.style.gridTemplateColumns="auto";
+        const n=s.filter(ray).length;
+        result.textContent=n+" cube"+(n===1?"":"s")+" on the diagonal";
+      }else{
+        const w=m===2?3:4,nums=counts(s,m);
+        result.style.gridTemplateColumns="repeat("+w+",min(7.5cqw,32px))";
+        result.innerHTML=nums.map(n=>'<span style="background:color-mix(in srgb, var(--a) '+(3+6*n)+'%, var(--paper))">'+n+'</span>').join("");
+      }
+    });
+    const equal=pairs.reduce((acc,_,i)=>acc+counts(bodies[0],i).filter((v,j)=>v===counts(bodies[1],i)[j]).length,0);
+    el("compare").textContent=cut?"The diagonal counts one cube in A and two in B. A traps one cell of air. B fills it and has no pocket.":"All "+equal+" lines match across the top, front and side scans. Try the diagonal.";
+  }
+  const places=[[0,1,3,4,12,15,19,22,24,27],[22,0,1,21,10,25,18,3,34,13]],letters="ABCDEFGHIJ";
+  const gap=(a,b)=>Math.min(Math.abs(a-b),36-Math.abs(a-b));
+  const position=(a,r)=>[r*Math.sin(Math.PI*a/18),-r*Math.cos(Math.PI*a/18)];
+  const report=(set,p)=>set.map(x=>gap(x,set[p])).filter(Boolean).sort((a,b)=>a-b).join(" · ");
+  function ring(s,p,q){
+    const a=s[p],b=s[q],d=gap(a,b);
+    let h='<circle r="69" fill="none" stroke="var(--border)" stroke-width="2"/>';
+    for(let j=0;j<36;j++)h+=line(position(j,64),position(j,68),'stroke="var(--ink)" opacity=".45"');
+    h+='<path d="M'+position(a,69).join(" ")+' A69 69 0 0 '+((b-a+36)%36<=18?1:0)+' '+position(b,69).join(" ")+'" fill="none" stroke="var(--a)" stroke-width="5" stroke-linecap="round"/>';
+    s.forEach((pos,i)=>{
+      const [x,y]=position(pos,69),chosen=i===p||i===q;
+      h+='<circle cx="'+x+'" cy="'+y+'" r="'+(chosen?5.3:3.7)+'" fill="'+(chosen?"var(--a)":"var(--ink)")+'" stroke="var(--paper)" stroke-width="1.2"/>';
+      if(chosen){
+        const u=position(pos,i===q&&d<3?49:86);
+        h+='<text x="'+u[0]+'" y="'+(u[1]+5)+'" font-size="16" font-weight="500" text-anchor="middle" fill="var(--ink)">'+letters[i]+'</text>';
+      }
+    });
+    return svg("-99 -98 198 196",letters[p]+" and "+letters[q]+" are "+d+(d===1?" step":" steps")+" apart",h);
+  }
+  for(const id of ["p","q"])Array.from(letters).forEach((v,i)=>el(id).add(new Option(v,String(i))));
+  function circles(){
+    const {p,q}=state,ds=[];
+    for(const id of ["p","q"]){
+      el(id).value=String(state[id]);
+      for(const opt of el(id).options)opt.disabled=Number(opt.value)===state[id==="p"?"q":"p"];
+    }
+    places.forEach((s,i)=>{
+      const id=i?"y":"x",d=gap(s[p],s[q]);ds.push(d);
+      el(id).innerHTML=ring(s,p,q);
+      el(id+"t").textContent=(i?"Second":"First")+" · "+d+(d===1?" step":" steps");
+    });
+    el("resolution").textContent=ds[0]===ds[1]?"That pair leaves both arrangements possible.":"That one measurement tells the arrangements apart.";
+    el("report").textContent=letters[p]+"’s list in both arrangements: "+report(places[0],p);
+  }
+  // Find a candidate by observing 20,000+ steps of repeated colors.
+  // The separate Python check proves each onset from one period.
+  function ant(mask){
+    let x=0,y=0,dx=0,dy=-1,start=0;
+    const black=new Set(),last=new Int8Array(104);
+    for(let j=0;j<25;j++)if((mask>>>j)&1)black.add(j%5-2+(Math.floor(j/5)-2)*1048576);
+    for(let t=0;t<500000;t++){
+      const k=x+y*1048576,c=Number(black.has(k));
+      if(t>=104&&c!==last[t%104])start=t-103;
+      last[t%104]=c;
+      if(c){black.delete(k);[dx,dy]=[dy,-dx];}
+      else{black.add(k);[dx,dy]=[-dy,dx];}
+      x+=dx;y+=dy;
+      if(t-start>20104)return start;
+    }
+    return null;
+  }
+  const seed=21594781,original=ant(seed),cache=new Map(),cell=i=>"Row "+(Math.floor(i/5)+1)+", col "+(i%5+1);
+  el("original").textContent=original.toLocaleString("en-US");
+  const tile=Array.from({length:25},(_,i)=>{
+    const b=document.createElement("button");b.type="button";
+    b.onclick=()=>{state.f=state.f===i?-1:i;antView()};el("seed").append(b);return b;
+  });
+  function antView(){
+    const f=state.f,mask=f<0?seed:seed^(1<<f);
+    tile.forEach((b,i)=>{
+      const solid=(mask>>>i)&1;
+      b.setAttribute("aria-pressed",String(i===f));
+      b.textContent=solid?"●":"○";
+      b.setAttribute("aria-label",cell(i)+(solid?", solid":", empty")+(i===f?", flipped":""));
+    });
+    if(f<0){
+      el("cell").textContent="Your change";
+      el("delay").textContent="…";
+      el("effect").textContent="Only one square starts the repeating path in fewer than 400 steps.";
+      return;
+    }
+    if(!cache.has(f))cache.set(f,ant(mask));
+    const t=cache.get(f);
+    el("cell").textContent=cell(f)+" flipped";
+    el("delay").textContent=t===null?"Over limit":t.toLocaleString("en-US");
+    el("effect").textContent=t===null?"No repeat confirmed within 500,000 steps.":(t<400?"Found it. ":"")+(original-t).toLocaleString("en-US")+" fewer steps before the 104-step pattern begins.";
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{state.m=i;scan();});
+  for(const id of ["p","q"])el(id).onchange=()=>{
+    const n=Number(el(id).value);
+    if(Number.isInteger(n)&&n>=0&&n<10&&n!==state[id==="p"?"q":"p"])state[id]=n;
+    circles();
+  };
+  const show=()=>{
+    const experiments=["#cubes","#circle","#ant"];
+    const previous=root.querySelector("nav a[aria-current]");
+    const current=experiments.includes(location.hash)?location.hash:
+      location.hash==="#checks"&&previous?previous.hash:"#cubes";
+    for(const link of root.querySelectorAll("nav a")){
+      if(!experiments.includes(link.hash))continue;
+      const chosen=link.hash===current;
+      if(chosen)link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
+      document.getElementById(link.hash.slice(1)).hidden=!chosen;
+    }
+  };
+  window.addEventListener("hashchange",show);
+  scan();circles();antView();show();
+})();</script>
+</body>
+</html>
